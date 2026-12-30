@@ -1,44 +1,44 @@
-# \# 📊 Análise de Vendas Globais
+\# 📊 Análise de Vendas Globais
 
-# 
 
-# \## Problema de negócio
 
-# A empresa vende em vários países e precisa acompanhar o desempenho das vendas, os descontos concedidos e o valor das compras para apoiar decisões comerciais.
+\## Problema de negócio
 
-# 
+A empresa vende em vários países e precisa acompanhar o desempenho das vendas, os descontos concedidos e o valor das compras para apoiar decisões comerciais.
 
-# \## Perguntas
 
-# 1\. Qual é o faturamento total?
 
-# 2\. Como o número de pedidos se distribui entre as categorias de produto?
+\## Perguntas
 
-# 3\. Qual é o volume de pedidos em cada país, por prioridade de entrega?
+1\. Qual é o faturamento total?
 
-# 4\. Quais subcategorias recebem, em média, os maiores descontos?
+2\. Como o número de pedidos se distribui entre as categorias de produto?
 
-# 5\. Em quais países o valor médio por pedido é mais alto?
+3\. Qual é o volume de pedidos em cada país, por prioridade de entrega?
 
-# 
+4\. Quais subcategorias recebem, em média, os maiores descontos?
 
-# \*\*Filtros:\*\* ano, segmento e país.
+5\. Em quais países o valor médio por pedido é mais alto?
 
-# 
 
-# \## KPIs
 
-# \- Faturamento
+\*\*Filtros:\*\* ano, segmento e país.
 
-# \- Quantidade de pedidos
 
-# \- Desconto médio (%)
 
-# \- Valor médio por pedido
+\## KPIs
 
-# 
+\- Faturamento
 
-# \## Status
+\- Quantidade de pedidos
 
-# 🚧 Projeto em desenvolvimento
+\- Desconto médio (%)
+
+\- Valor médio por pedido
+
+
+
+\## Status
+
+🚧 Projeto em desenvolvimento
 
