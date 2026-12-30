@@ -1,0 +1,13 @@
+# Dados do curso (nao publicar sem permissao)
+data/*
+!data/.gitkeep
+
+# Arquivos locais do Power BI
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# Temporarios e sistema
+*.tmp
+~$*
+Thumbs.db
+.DS_Store
