@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "analise_vendas"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "553bb78d-ea24-4631-b249-e6a1301b5a16"
+  }
+}
