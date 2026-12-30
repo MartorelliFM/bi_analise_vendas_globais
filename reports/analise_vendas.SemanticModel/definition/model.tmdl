@@ -10,9 +10,11 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["PastaDados","Vendas"]
+annotation PBI_QueryOrder = ["PastaDados","Vendas","Medidas"]
 
 ref table Vendas
+ref table Calendario
+ref table Medidas
 
 ref cultureInfo pt-BR
 

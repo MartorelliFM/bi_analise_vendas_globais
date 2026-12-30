@@ -1,0 +1,44 @@
+table Medidas
+	lineageTag: 679e2ecd-f600-4373-b9f4-68fff4164966
+
+	measure Faturamento = SUM ( Vendas[Total_Vendas] )
+		lineageTag: fb7f0e9e-d676-4f65-977d-f5a01644e84d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Qtd Pedidos' = DISTINCTCOUNT ( Vendas[ID_Pedido] )
+		formatString: 0
+		lineageTag: 8b121162-51fd-4a26-b630-4f2944e392fb
+
+	measure 'Desconto Médio' = AVERAGE ( Vendas[Desconto] )
+		lineageTag: 246402ff-4c99-4f67-b7f7-8a8e04ed7553
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Valor Médio por Pedido' = DIVIDE ( [Faturamento], [Qtd Pedidos] )
+		lineageTag: ef288c59-fccd-4cc2-9292-060f8fd912d6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Lucro Total' = SUM ( Vendas[Lucro] )
+		lineageTag: ab6de9d3-5ddf-45b2-ae97-277ff130266d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Margem de Lucro %' = DIVIDE ( [Lucro Total], [Faturamento] )
+		lineageTag: a86d08e0-adcc-4772-abcf-4eecdd3ad7db
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

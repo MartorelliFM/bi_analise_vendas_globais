@@ -1,0 +1,20 @@
+-- Tabela calendário
+Calendario =
+ADDCOLUMNS (
+    CALENDAR (
+        DATE ( YEAR ( MIN ( Vendas[Data_Pedido] ) ), 1, 1 ),
+        DATE ( YEAR ( MAX ( Vendas[Data_Pedido] ) ), 12, 31 )
+    ),
+    "Ano", YEAR ( [Date] ),
+    "Mes Numero", MONTH ( [Date] ),
+    "Mes", FORMAT ( [Date], "mmm", "pt-BR" ),
+    "Trimestre", "T" & QUARTER ( [Date] )
+)
+
+-- Medidas
+Faturamento = SUM ( Vendas[Total_Vendas] )
+Qtd Pedidos = DISTINCTCOUNT ( Vendas[ID_Pedido] )
+Desconto Médio = AVERAGE ( Vendas[Desconto] )
+Valor Médio por Pedido = DIVIDE ( [Faturamento], [Qtd Pedidos] )
+Lucro Total = SUM ( Vendas[Lucro] )
+Margem de Lucro % = DIVIDE ( [Lucro Total], [Faturamento] )

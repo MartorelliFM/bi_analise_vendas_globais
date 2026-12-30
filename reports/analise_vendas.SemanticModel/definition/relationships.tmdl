@@ -1,0 +1,4 @@
+relationship 63e118dd-d03f-3e24-88e8-ed0e74dbb744
+	fromColumn: Vendas.Data_Pedido
+	toColumn: Calendario.Date
+
