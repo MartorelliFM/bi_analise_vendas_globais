@@ -1,0 +1,152 @@
+table Vendas
+	lineageTag: 50f0b16c-7ff3-4f76-9d6e-0fdb895e6333
+
+	column ID_Pedido
+		dataType: string
+		lineageTag: a6fce948-03a6-41d5-8e6a-8a0d10325b12
+		summarizeBy: none
+		sourceColumn: ID_Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Pedido
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 14a69f15-0bf5-412d-8f4f-1269597e3a68
+		summarizeBy: none
+		sourceColumn: Data_Pedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ID_Cliente
+		dataType: string
+		lineageTag: 43c4600c-5c6c-4693-bbd8-66ef9d57b75c
+		summarizeBy: none
+		sourceColumn: ID_Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: 4e8dc4db-96a0-49fe-be6d-817446440015
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Regiao
+		dataType: string
+		lineageTag: 2b9bfcd5-c3ce-4b5f-8a57-a49692ef0390
+		summarizeBy: none
+		sourceColumn: Regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pais
+		dataType: string
+		lineageTag: bc60ad0e-2eb8-4292-8af8-a51f6b9d9943
+		summarizeBy: none
+		sourceColumn: Pais
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 70fc004e-96f7-40d4-8d85-3aa51b544ec5
+		summarizeBy: none
+		sourceColumn: Product ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 8ca52b9b-e20a-48af-a8b0-37aa83881657
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column SubCategoria
+		dataType: string
+		lineageTag: 3c255987-6c69-442b-a3e5-0b9f0852e624
+		summarizeBy: none
+		sourceColumn: SubCategoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Vendas
+		dataType: double
+		lineageTag: 68887820-df63-4159-90dc-2b78942c7848
+		summarizeBy: sum
+		sourceColumn: Total_Vendas
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Quantidade
+		dataType: int64
+		formatString: 0
+		lineageTag: 611007ed-0f66-473b-a52d-337b8eb36605
+		summarizeBy: sum
+		sourceColumn: Quantidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Desconto
+		dataType: double
+		lineageTag: 6073ba71-659f-4962-9711-92fd09da2638
+		summarizeBy: sum
+		sourceColumn: Desconto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Lucro
+		dataType: double
+		lineageTag: e9099937-e922-48f8-8550-1a2107da579d
+		summarizeBy: sum
+		sourceColumn: Lucro
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Prioridade
+		dataType: string
+		lineageTag: e2063f8b-a4e8-42ab-8d45-790087a6f263
+		summarizeBy: none
+		sourceColumn: Prioridade
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Vendas = m
+		mode: import
+		source =
+				let
+				    Fonte = Csv.Document(
+				        File.Contents(PastaDados & "dataset.csv"),
+				        [Delimiter = ";", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.None]
+				    ),
+				    Cabecalhos = Table.PromoteHeaders(Fonte, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(
+				        Cabecalhos,
+				        {
+				            {"ID_Pedido", type text}, {"Data_Pedido", type date}, {"ID_Cliente", type text},
+				            {"Segmento", type text}, {"Regiao", type text}, {"Pais", type text},
+				            {"Product ID", type text}, {"Categoria", type text}, {"SubCategoria", type text},
+				            {"Total_Vendas", type number}, {"Quantidade", Int64.Type},
+				            {"Desconto", Percentage.Type}, {"Lucro", type number}, {"Prioridade", type text}
+				        },
+				        "pt-BR"
+				    )
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,7 @@
+expression PastaDados = "C:\Users\Super TI\Documents\GitHub\bi_analise_vendas_globais\data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 8f89f893-230a-4c91-8b8c-35942ab6aac3
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Text
+
