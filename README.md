@@ -72,6 +72,6 @@ A base pertence a um curso e **não está incluída**. Para atualizar os dados, 
 
 ## Créditos
 
-Projeto desenvolvido a partir de um exercício do curso Microsoft Power BI Para Business Intelligence e Data Science, da Data Science Academy.
+Projeto desenvolvido a partir de um exercício do curso **Microsoft Power BI Para Business Intelligence e Data Science**, da **Data Science Academy**.
 
 Além do proposto, o projeto inclui versionamento em `.pbip`, parâmetro para o caminho dos dados, mínimo de 30 pedidos no ranking de países e uma recomendação sobre descontos.
