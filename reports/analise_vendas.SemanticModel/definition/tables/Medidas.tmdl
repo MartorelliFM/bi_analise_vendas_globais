@@ -25,6 +25,13 @@ table Medidas
 		formatString: 0.00%;-0.00%;0.00%
 		lineageTag: a86d08e0-adcc-4772-abcf-4eecdd3ad7db
 
+	measure 'Valor Médio (mín. 30 pedidos)' =
+			
+			IF ( [Qtd Pedidos] >= 30, [Valor Médio por Pedido] )
+		lineageTag: 4b1e4a1f-cd30-4b91-bb71-43778ea03051
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
 	partition Medidas = m
 		mode: import
 		source =

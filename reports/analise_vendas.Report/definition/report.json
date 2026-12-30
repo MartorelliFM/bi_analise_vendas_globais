@@ -50,6 +50,17 @@
           "type": "BaseTheme"
         }
       ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "fundo_visao_geral4510772698395784.png",
+          "path": "fundo_visao_geral4510772698395784.png",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {
